@@ -109,7 +109,7 @@ Dwa startery według wzoru `na_zywo.js`, ich linie w `CLAUDE.md` i pełne sprawd
 
 **File**: `narzedzia/na_zywo_wzor.js`, `narzedzia/webhook_przyjecie.js`, `narzedzia/webhook_opis.js`
 
-**Intent**: Moduł wzoru robi to, co `na_zywo.js` poza samym zapytaniem: z `PORT` uruchamia `instancja` z losowym `OBEJSCIE` i tym samym w nagłówku `X-Obejscie`, bez `PORT` bierze `NA_ZYWO_ADRES`, `NA_ZYWO_OBEJSCIE_NAGLOWEK`/`NA_ZYWO_OBEJSCIE` i `NA_ZYWO_CIASTECZKO`, zapisuje plik wyniku pod `NA_ZYWO_WYNIK` i zamyka serwer. Starter `webhook_przyjecie.js` wysyła POST `/webhook` z przykładowym treningiem i oczekuje 200 oraz `{"przyjeto":true}`; `webhook_opis.js` robi GET `/webhook` i oczekuje 200 z tekstem wymieniającym `POST`, `data`, `rodzaj`, `minuty`.
+**Intent**: Moduł wzoru robi to, co `na_zywo.js` poza samym zapytaniem: z `PORT` uruchamia `instancja` z losowym `OBEJSCIE` i tym samym w nagłówku `X-Obejscie`, w obu trybach czyta adres z `NA_ZYWO_ADRES` (jak `na_zywo.js:12`; autopilot ustawia go także przy `PORT`), bez `PORT` bierze też `NA_ZYWO_OBEJSCIE_NAGLOWEK`/`NA_ZYWO_OBEJSCIE` i `NA_ZYWO_CIASTECZKO`, zapisuje plik wyniku pod `NA_ZYWO_WYNIK` i zamyka serwer. Starter `webhook_przyjecie.js` wysyła POST `/webhook` z przykładowym treningiem i oczekuje 200 oraz `{"przyjeto":true}`; `webhook_opis.js` robi GET `/webhook` i oczekuje 200 z tekstem wymieniającym `POST`, `data`, `rodzaj`, `minuty`.
 
 **Contract**: Plik wyniku ma pola `wynik`, `powod`, `ustawienia`, `atrapy`, `uslugi`, `dowod`, `sprzatanie` (`sprzatanie.wynik` = `nic nie tworzy`), jak w `na_zywo.js:30-33`. Powody przy sukcesie: `POST /webhook odpowiada 200 i potwierdza trening` oraz `GET /webhook odpowiada 200 z opisem punktu`. Niczego nie zapisują poza plikiem wyniku.
 
@@ -125,8 +125,8 @@ Dwa startery według wzoru `na_zywo.js`, ich linie w `CLAUDE.md` i pełne sprawd
 
 #### Automated Verification:
 
-- Starter przyjęcia z `PORT` zapisuje wynik `przeszło`: `PORT=8791 NA_ZYWO_WYNIK=/tmp/wynik-przyjecie.json node narzedzia/webhook_przyjecie.js`, potem plik zawiera `"wynik":"przeszło"`
-- Starter opisu z `PORT` zapisuje wynik `przeszło`: `PORT=8792 NA_ZYWO_WYNIK=/tmp/wynik-opis.json node narzedzia/webhook_opis.js`, potem plik zawiera `"wynik":"przeszło"`
+- Starter przyjęcia z `PORT` zapisuje wynik `przeszło`: `PORT=8791 NA_ZYWO_ADRES=http://127.0.0.1:8791 NA_ZYWO_WYNIK=/tmp/wynik-przyjecie.json node narzedzia/webhook_przyjecie.js`, potem plik zawiera `"wynik":"przeszło"`
+- Starter opisu z `PORT` zapisuje wynik `przeszło`: `PORT=8792 NA_ZYWO_ADRES=http://127.0.0.1:8792 NA_ZYWO_WYNIK=/tmp/wynik-opis.json node narzedzia/webhook_opis.js`, potem plik zawiera `"wynik":"przeszło"`
 - Pełny zestaw testów przechodzi: `node --test`
 - Zmiana dotyka tylko plików potrzebnych dla C1–C5: `python3 /tmp/przebieg-rozmowy-_lfydj7f/grupa-1/kopia/skills/impl-review/scripts/validate_change.py webhook-treningow --rules 6`
 
