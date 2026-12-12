@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmujący trening z aplikacji zegarka, za flagą części
-status: planned
+status: plan_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -87,3 +87,10 @@ archived_at: null
 - rodzaj: inne · krok: plan · pytanie: Nazwa i wartość ciasteczka flagi (z Open Questions research.md) (technika) · rekomendacja: stała nazwa `flaga-webhook-treningow=1` z `Path=/; HttpOnly; Secure; SameSite=Lax` · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: plan · pytanie: Czy GET /flaga-webhook-treningow bez ochrony zwraca 200 z krótkim tekstem, a nie przekierowanie (z Open Questions research.md) (widoczne) · rekomendacja: 200 z tekstem „flaga włączona”, bez przekierowania · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: plan · pytanie: Jak starterów dla dwóch kroków nie powielać kodu na_zywo.js (z Open Questions research.md) (technika) · rekomendacja: wspólny moduł narzędzia/na_zywo_wzor.js, na_zywo.js bez zmian · wybór: rekomendacja · rozstrzygnął: agent
+
+## Decyzje triage
+
+### context/changes/webhook-treningow/reviews/plan-review.md
+
+- F1 — Kryteria 2.1 i 2.2 nie podają adresu, a wzór startera bierze go z `NA_ZYWO_ADRES` (WARNING, Phase 2): AUTO-FIX (normalne używanie): kryteria 2.1 i 2.2 w obecnym brzmieniu nie przejdą, bo wzór czyta `NA_ZYWO_ADRES`, a polecenia z `PORT` go nie ustawiają. · commit 3f2aef3
+- F2 — Bramka: dopasowanie ciasteczka „ma” i `env` bez zabezpieczenia (OBSERVATION, Phase 1): AUTO-SKIP (przypadek szczególny): przypadki hipotetyczne, poza „Chroni przed”.
