@@ -70,3 +70,4 @@ top_blocker: none
 ## Done
 
 - **S-02: aplikacja zegarka wysyła trening na webhook pod adresem produkcji, a ten go przyjmuje i potwierdza (bez trwałego zapisu i bez zmiany listy, bo aplikacja nie ma miejsca na dane)** — Archived 2026-12-12 → `context/archive/2026-12-12-webhook-treningow/`. Lesson: —.
+- **S-03: punkt /webhook działa pod adresem produkcji bez flagi części: kod flagi i pole `flaga części` w `## Wdrożenie` znikają, a webhook przyjmuje i potwierdza trening tak samo jak przed zdjęciem flagi** — Archived 2026-12-12 → `context/archive/2026-12-12-usuniecie-flagi-webhook/`. Lesson: —.
