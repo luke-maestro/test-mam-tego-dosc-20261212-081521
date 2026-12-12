@@ -114,5 +114,5 @@ Import `strona` obok `TRENINGI` z `../src/index.js`; stałe `SEKRET`/`ENV` zosta
 
 #### Automated
 
-- [x] 1.1 Wszystkie testy, w tym pięć testów webhooka, przechodzą: `node --test`
-- [x] 1.2 Zmiana dotyka tylko plików potrzebnych dla C1–C3 (`validate_change.py ... --rules 6`)
+- [x] 1.1 Wszystkie testy, w tym pięć testów webhooka, przechodzą: `node --test` — a9fc9da
+- [x] 1.2 Zmiana dotyka tylko plików potrzebnych dla C1–C3 (`validate_change.py ... --rules 6`) — a9fc9da
