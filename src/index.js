@@ -14,13 +14,24 @@ export function strona(treningi) {
 
 const CIASTECZKO_FLAGI = "flaga-webhook-treningow=1";
 
+// Porównanie w stałym czasie (CWE-208): nie kończy się na pierwszej różnicy.
+function rowneWStalymCzasie(a, b) {
+  let roznica = a.length ^ b.length;
+  const dlugosc = Math.max(a.length, b.length);
+  for (let i = 0; i < dlugosc; i++) {
+    roznica |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return roznica === 0;
+}
+
 // Bramka flagi części: ciasteczko z linku flagi albo nagłówek X-Obejscie równy sekretowi OBEJSCIE.
 export function dostepZFlagi(request, env) {
   const ciasteczka = (request.headers.get("cookie") || "").split(";").map((c) => c.trim());
   if (ciasteczka.includes(CIASTECZKO_FLAGI)) return true;
   const sekret = env && env.OBEJSCIE;
   const naglowek = request.headers.get("x-obejscie");
-  return typeof sekret === "string" && sekret !== "" && naglowek !== null && naglowek === sekret;
+  return typeof sekret === "string" && sekret !== "" && naglowek !== null && naglowek !== "" &&
+    rowneWStalymCzasie(naglowek, sekret);
 }
 
 function webhook(request) {
