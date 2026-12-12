@@ -85,6 +85,14 @@ Usunięcie bramki flagi z Workera i przepisanie `test/webhook.test.js` na dowód
 
 Import `strona` obok `TRENINGI` z `../src/index.js`; stałe `SEKRET`/`ENV` zostają tylko tam, gdzie test dowodzi, że ustawiony sekret nie jest porównywany.
 
+#### 3. `CLAUDE.md` bez edycji w tej fazie
+
+**File**: `CLAUDE.md`
+
+**Intent**: Plik zmieniony już przez program zdejmujący pole `flaga części` (commit bdef0d0, usunięta jedna linia w `## Wdrożenie`); w tej fazie bez edycji. Wpis jest po to, żeby reguła 6 (`validate_change.py --rules 6`, kryterium 1.2) rozpoznała ten commit jako część zmiany.
+
+**Contract**: Treść `CLAUDE.md` po fazie jest taka sama jak po commicie bdef0d0; faza nie dopisuje do niego ani jednego znaku.
+
 ### Success Criteria:
 
 #### Automated Verification:
