@@ -1,7 +1,7 @@
 ---
 change_id: usuniecie-flagi-webhook
 title: Usunięcie flagi części z punktu /webhook
-status: new
+status: preparing
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
