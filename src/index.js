@@ -12,28 +12,6 @@ export function strona(treningi) {
     `<h1>Dziennik treningów</h1><ul id="treningi">${wiersze}</ul></html>`;
 }
 
-const CIASTECZKO_FLAGI = "flaga-webhook-treningow=1";
-
-// Porównanie w stałym czasie (CWE-208): nie kończy się na pierwszej różnicy.
-function rowneWStalymCzasie(a, b) {
-  let roznica = a.length ^ b.length;
-  const dlugosc = Math.max(a.length, b.length);
-  for (let i = 0; i < dlugosc; i++) {
-    roznica |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
-  }
-  return roznica === 0;
-}
-
-// Bramka flagi części: ciasteczko z linku flagi albo nagłówek X-Obejscie równy sekretowi OBEJSCIE.
-export function dostepZFlagi(request, env) {
-  const ciasteczka = (request.headers.get("cookie") || "").split(";").map((c) => c.trim());
-  if (ciasteczka.includes(CIASTECZKO_FLAGI)) return true;
-  const sekret = env && env.OBEJSCIE;
-  const naglowek = request.headers.get("x-obejscie");
-  return typeof sekret === "string" && sekret !== "" && naglowek !== null && naglowek !== "" &&
-    rowneWStalymCzasie(naglowek, sekret);
-}
-
 function webhook(request) {
   if (request.method === "POST") {
     return json({ przyjeto: true });
@@ -47,7 +25,7 @@ function webhook(request) {
 const nieMaStrony = () => new Response("nie ma takiej strony", { status: 404 });
 
 export default {
-  async fetch(request, env) {
+  async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === "/zdrowie") {
       return tekst("ok");
@@ -55,12 +33,7 @@ export default {
     if (url.pathname === "/") {
       return html(strona(TRENINGI));
     }
-    if (url.pathname === "/flaga-webhook-treningow") {
-      return tekst("flaga włączona", {
-        "set-cookie": `${CIASTECZKO_FLAGI}; Path=/; HttpOnly; Secure; SameSite=Lax`,
-      });
-    }
-    if (url.pathname === "/webhook" && dostepZFlagi(request, env)) {
+    if (url.pathname === "/webhook") {
       const odpowiedz = webhook(request);
       if (odpowiedz) return odpowiedz;
     }
