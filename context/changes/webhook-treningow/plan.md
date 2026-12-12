@@ -144,13 +144,13 @@ Dwa startery według wzoru `na_zywo.js`, ich linie w `CLAUDE.md` i pełne sprawd
 
 #### Automated
 
-- [x] 1.1 Przypadki fazy przechodzą (siedem nazw `webhook: …`)
+- [x] 1.1 Przypadki fazy przechodzą (siedem nazw `webhook: …`) — 36e2073
 
 ### Phase 2: Startery sprawdzenia na żywo i zamknięcie zmiany
 
 #### Automated
 
-- [ ] 2.1 Starter przyjęcia z `PORT` zapisuje wynik `przeszło`
-- [ ] 2.2 Starter opisu z `PORT` zapisuje wynik `przeszło`
-- [ ] 2.3 Pełny zestaw testów przechodzi
-- [ ] 2.4 Zmiana dotyka tylko plików potrzebnych dla C1–C5
+- [x] 2.1 Starter przyjęcia z `PORT` zapisuje wynik `przeszło`
+- [x] 2.2 Starter opisu z `PORT` zapisuje wynik `przeszło`
+- [x] 2.3 Pełny zestaw testów przechodzi
+- [x] 2.4 Zmiana dotyka tylko plików potrzebnych dla C1–C5
