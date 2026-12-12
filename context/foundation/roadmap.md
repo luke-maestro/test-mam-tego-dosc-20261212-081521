@@ -19,6 +19,7 @@ top_blocker: none
 | ---- | ------------ | -------------------- | ------------- | -------- | ------ |
 | S-01 | lista-treningow | Ania widzi listę swoich treningów | — | US-01 | done |
 | S-02 | webhook-treningow | aplikacja zegarka wysyła trening na webhook pod adresem produkcji, a ten go przyjmuje i potwierdza (bez trwałego zapisu i bez zmiany listy, bo aplikacja nie ma miejsca na dane) | — | US-03 | done |
+| S-03 | usuniecie-flagi-webhook | punkt /webhook działa pod adresem produkcji bez flagi części: kod flagi i pole `flaga części` w `## Wdrożenie` znikają, a webhook przyjmuje i potwierdza trening tak samo jak przed zdjęciem flagi | S-02 | US-03, FR-002 | ready |
 
 ## Baseline
 
@@ -51,6 +52,19 @@ top_blocker: none
 - **Unknowns:** —
 - **Risk:** punkt /webhook działa tylko pod domeną produkcji, więc idzie za flagą części, którą robot sprawdza z ciasteczkiem, a autopilot usuwa małą zmianą; `GET /webhook` odpowiada 200 z opisem punktu (robot sprawdza nim punkt z ciasteczkiem i bez niego), a `POST /webhook` przyjmuje trening
 - **Status:** done
+- **Potrzebuje:** nic
+
+### S-03: Usunięcie flagi części webhooka
+
+- **Outcome:** punkt /webhook działa pod adresem produkcji bez flagi części: kod flagi i pole `flaga części` w `## Wdrożenie` znikają, a webhook przyjmuje i potwierdza trening tak samo jak przed zdjęciem flagi
+- **Change ID:** usuniecie-flagi-webhook
+- **PRD refs:** US-03, FR-002
+- **Prerequisites:** S-02
+- **Parallel with:** —
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** zdejmuje się tylko flagę (pole `flaga części` zdejmuje program `--zdejmij-pole`); sama zmiana kodu usuwa trasę `/flaga-webhook-treningow` i bramkę na `/webhook`, a `/webhook` zostaje otwarty
+- **Status:** ready
 - **Potrzebuje:** nic
 
 ## Done
