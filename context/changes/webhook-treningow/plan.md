@@ -144,7 +144,7 @@ Dwa startery według wzoru `na_zywo.js`, ich linie w `CLAUDE.md` i pełne sprawd
 
 #### Automated
 
-- [ ] 1.1 Przypadki fazy przechodzą (siedem nazw `webhook: …`)
+- [x] 1.1 Przypadki fazy przechodzą (siedem nazw `webhook: …`)
 
 ### Phase 2: Startery sprawdzenia na żywo i zamknięcie zmiany
 
