@@ -43,5 +43,4 @@ Pisze sesja główna przed autopilotem, razem ze zgodą człowieka w ## Zgody zm
 - narzędzia z sekretami: npx --yes wrangler@4, bash narzedzia/ci-wlaczenie.sh
 - cofnięcie: brak
 - adres: https://test-mam-tego-dosc-20261212-081521.maestro-proby.workers.dev
-- flaga części: /flaga-webhook-treningow
 - obejście ochrony: X-Obejscie obejscie
