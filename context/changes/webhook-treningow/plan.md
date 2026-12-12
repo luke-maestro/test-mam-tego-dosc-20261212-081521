@@ -150,7 +150,7 @@ Dwa startery według wzoru `na_zywo.js`, ich linie w `CLAUDE.md` i pełne sprawd
 
 #### Automated
 
-- [x] 2.1 Starter przyjęcia z `PORT` zapisuje wynik `przeszło`
-- [x] 2.2 Starter opisu z `PORT` zapisuje wynik `przeszło`
-- [x] 2.3 Pełny zestaw testów przechodzi
-- [x] 2.4 Zmiana dotyka tylko plików potrzebnych dla C1–C5
+- [x] 2.1 Starter przyjęcia z `PORT` zapisuje wynik `przeszło` — 3277741
+- [x] 2.2 Starter opisu z `PORT` zapisuje wynik `przeszło` — 3277741
+- [x] 2.3 Pełny zestaw testów przechodzi — 3277741
+- [x] 2.4 Zmiana dotyka tylko plików potrzebnych dla C1–C5 — 3277741
