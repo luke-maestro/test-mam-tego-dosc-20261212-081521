@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmujący trening z aplikacji zegarka, za flagą części
-status: preparing
+status: planned
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -84,3 +84,6 @@ archived_at: null
 ## Pytania do człowieka
 
 - rodzaj: inne · krok: dostępy · pytanie: Opis: punkt /webhook działa tylko pod adresem produkcji, więc idzie za flagą części; do sekcji Wdrożenie w CLAUDE.md trafi jedna linia "flaga części: /flaga-webhook-treningow" (jednorazowy link ustawiający ciasteczko, którym robot sprawdzi punkt na produkcji), bez nowych kont, kluczy, płatnych usług i danych w chmurze. Rekomendacja: dopisać tę jedną linię i nic więcej w Wdrożeniu. Pytanie: Czy zgadzasz się, żebym dopisała do Wdrożenia linię "flaga części: /flaga-webhook-treningow"? Odpowiedź człowieka: "Tak, zgadzam się na dopisanie linii flaga części do Wdrożenia" · rekomendacja: dopisać jedną linię flaga części do Wdrożenia · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 14 pytaj mnie (dostępy i sekrety kawałka)
+- rodzaj: inne · krok: plan · pytanie: Nazwa i wartość ciasteczka flagi (z Open Questions research.md) (technika) · rekomendacja: stała nazwa `flaga-webhook-treningow=1` z `Path=/; HttpOnly; Secure; SameSite=Lax` · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: Czy GET /flaga-webhook-treningow bez ochrony zwraca 200 z krótkim tekstem, a nie przekierowanie (z Open Questions research.md) (widoczne) · rekomendacja: 200 z tekstem „flaga włączona”, bez przekierowania · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: Jak starterów dla dwóch kroków nie powielać kodu na_zywo.js (z Open Questions research.md) (technika) · rekomendacja: wspólny moduł narzędzia/na_zywo_wzor.js, na_zywo.js bez zmian · wybór: rekomendacja · rozstrzygnął: agent
