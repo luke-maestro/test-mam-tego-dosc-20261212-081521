@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmujący trening z aplikacji zegarka, za flagą części
-status: implemented
+status: impl_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -94,3 +94,8 @@ archived_at: null
 
 - F1 — Kryteria 2.1 i 2.2 nie podają adresu, a wzór startera bierze go z `NA_ZYWO_ADRES` (WARNING, Phase 2): AUTO-FIX (normalne używanie): kryteria 2.1 i 2.2 w obecnym brzmieniu nie przejdą, bo wzór czyta `NA_ZYWO_ADRES`, a polecenia z `PORT` go nie ustawiają. · commit 3f2aef3
 - F2 — Bramka: dopasowanie ciasteczka „ma” i `env` bez zabezpieczenia (OBSERVATION, Phase 1): AUTO-SKIP (przypadek szczególny): przypadki hipotetyczne, poza „Chroni przed”.
+
+### context/changes/webhook-treningow/reviews/impl-review.md
+
+- F1 — Sekret `OBEJSCIE` porównywany zwykłym `===` (OBSERVATION, src/index.js:20): AUTO-FIX (bezpieczeństwo B): Zabezpieczyłem porównanie sekretu `OBEJSCIE` w `src/index.js`, stosując porównanie w stałym czasie (CWE-208), z zachowaniem warunków C3: niepusty sekret i niepusty nagłówek. · commit bebfb13
+- F2 — Prawdziwy zegarek nie ma flagi, więc do zdjęcia flagi dostaje 404 (OBSERVATION, src/index.js:48): AUTO-SKIP (przypadek szczególny): Zegarek dostaje 404 do zdjęcia flagi, ale tak ma być: C1 mówi „przy dostępie z flagi”, a zdjęcie flagi należy do osobnej zmiany (change.md, „Czego nie robimy”).
