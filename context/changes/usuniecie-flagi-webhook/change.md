@@ -1,7 +1,7 @@
 ---
 change_id: usuniecie-flagi-webhook
 title: Usunięcie flagi części z punktu /webhook
-status: planned
+status: plan_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -74,3 +74,9 @@ archived_at: null
 **Model zagrożenia.**
 - Chroni przed: przypadkowym pozostawieniem bramki, która blokuje aplikację zegarka (testy sprawdzają, że `/webhook` jest otwarty).
 - Nie chroni przed: nadużyciem otwartego webhooka przez kogoś, kto zna adres; punkt nie ma podpisu ani klucza i nic nie zapisuje.
+
+## Decyzje triage
+
+### context/changes/usuniecie-flagi-webhook/reviews/plan-review.md
+
+- F1 — Kryterium 1.2 (reguła 6) nie przejdzie: CLAUDE.md z commita bdef0d0 nie jest w planie (CRITICAL, Phase 1 — Success Criteria 1.2 i C4): AUTO-FIX (normalne używanie): kryterium C4 wymaga, żeby `validate_change.py ... --rules 6` przeszło, a ono kończy się błędem R6 przez `CLAUDE.md` zmieniony w commicie bdef0d0 i nieobecny w liście plików planu; dodanie wpisu o tym pliku bez jego edycji mieści się w intencji i ograniczeniach `change.md`. · commit b9b7733
